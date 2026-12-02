@@ -21,9 +21,7 @@ class Solution {
 
         while(t1 != null){
             Node rand = t1.random;
-
             t1.next.random = rand == null ? null : rand.next;
-
             t1 = t1.next.next;
         }
 
@@ -31,10 +29,11 @@ class Solution {
         Node ans = head.next;
         Node curr = head;
 
+
         while(curr != null){
             Node copy = curr.next;
             curr.next = copy.next;
-            copy.next = (copy.next == null) ? null : copy.next.next;
+            copy.next = copy.next == null ? null : copy.next.next;
             curr = curr.next;
         }
 
