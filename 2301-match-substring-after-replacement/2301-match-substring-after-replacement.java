@@ -1,16 +1,10 @@
 class Solution {
     public boolean matchReplacement(String s, String sub, char[][] mappings) {
-        HashMap <Character , HashSet <Character>> hp = new HashMap <>();
+        boolean [] [] check = new boolean [128][128];
 
 
         for(char [] c : mappings){
-            if(hp.containsKey(c[0])){
-                hp.get(c[0]).add(c[1]);
-            }else{
-                HashSet <Character> temp = new HashSet<>();
-                temp.add(c[1]);
-                hp.put(c[0] , temp);
-            }
+            check[c[0]][c[1]] = true;
         }
 
         int k = 0;
@@ -22,7 +16,7 @@ class Solution {
            while(i < sub.length()){
               char a = s.charAt(j);
               char b = sub.charAt(i);
-              if(b == a || (hp.containsKey(b) && hp.get(b).contains(a))){
+              if(b == a || check[b][a]){
                 i++;
                 j++;
               }
